@@ -33,12 +33,12 @@ const RegistrationForm: React.FC = () => {
     setError('');
 
     try {
-      // Submit to HubSpot (simulated)
+      // Submit to HubSpot
       await submitToHubSpot(formData);
       setIsSubmitted(true);
     } catch (err) {
-      setError('Something went wrong. Please try again.');
       console.error('Form submission error:', err);
+      setError('Unable to complete registration. Please try again or contact us directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -67,7 +67,7 @@ const RegistrationForm: React.FC = () => {
             </svg>
           </div>
           <div>
-            <h3 className="text-2xl font-medium text-stone-800 mb-2">You're registered to Wall Pilates Intro!</h3>
+            <h3 className="text-2xl font-medium text-stone-800 mb-2">You're registered for Wall Pilates Intro!</h3>
             <p className="text-stone-600 leading-relaxed">
               Check your email for confirmation details. We'll send you the Zoom link 24 hours before the webinar.
             </p>
